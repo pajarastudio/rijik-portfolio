@@ -564,3 +564,84 @@ footer {
     gap: 16px;
   }
 }
+
+
+/* PORTFOLIO CAROUSEL */
+
+.portfolio-gallery {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.portfolio-track {
+  display: flex !important;
+  flex: 1;
+  min-width: 0;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 24px 4px 35px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 4px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.portfolio-track::-webkit-scrollbar {
+  display: none;
+}
+
+.portfolio-item {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.gallery-arrow {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  color: #2874d8;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(50,100,180,.12);
+  transition: .25s ease;
+}
+
+.gallery-arrow:active {
+  transform: scale(.88);
+}
+
+@media (max-width: 600px) {
+  .portfolio-gallery {
+    gap: 6px;
+  }
+
+  .gallery-arrow {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 25px;
+  }
+
+  .portfolio-item {
+    flex-basis: 245px;
+  }
+
+  .portfolio-track {
+    gap: 16px;
+  }
+}
