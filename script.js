@@ -98,24 +98,46 @@ categoryButtons.forEach(button => {
 // Karya akan dimasukkan setelah file gambar disiapkan.
 
 
-/* PORTFOLIO CAROUSEL CONTROLS */
+/* FINAL CAROUSEL CONTROLS */
 
 const portfolioTrack = document.getElementById("portfolioTrack");
 const galleryNext = document.getElementById("galleryNext");
 const galleryPrev = document.getElementById("galleryPrev");
 
 function moveGallery(direction) {
-  const firstCard = portfolioTrack.querySelector(".portfolio-item");
+  const cards = [...portfolioTrack.querySelectorAll(".portfolio-item")];
 
-  if (!firstCard) return;
+  if (!cards.length) return;
 
-  const cardWidth = firstCard.getBoundingClientRect().width;
-  const trackStyle = getComputedStyle(portfolioTrack);
-  const gap = parseFloat(trackStyle.columnGap) || 0;
+  const currentPosition = portfolioTrack.scrollLeft;
 
-  portfolioTrack.scrollBy({
-    left: direction * (cardWidth + gap),
-    behavior: "smooth"
+  let currentIndex = 0;
+  let smallestDistance = Infinity;
+
+  cards.forEach((card, index) => {
+    const cardCenter =
+      card.offsetLeft + card.offsetWidth / 2;
+
+    const trackCenter =
+      currentPosition + portfolioTrack.clientWidth / 2;
+
+    const distance = Math.abs(cardCenter - trackCenter);
+
+    if (distance < smallestDistance) {
+      smallestDistance = distance;
+      currentIndex = index;
+    }
+  });
+
+  const nextIndex = Math.max(
+    0,
+    Math.min(cards.length - 1, currentIndex + direction)
+  );
+
+  cards[nextIndex].scrollIntoView({
+    behavior: "smooth",
+    block: "nearest",
+    inline: "center"
   });
 }
 
