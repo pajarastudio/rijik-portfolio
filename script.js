@@ -96,3 +96,28 @@ categoryButtons.forEach(button => {
 
 // ADD PORTFOLIO WORK
 // Karya akan dimasukkan setelah file gambar disiapkan.
+
+
+/* PORTFOLIO CAROUSEL CONTROLS */
+
+const portfolioTrack = document.getElementById("portfolioTrack");
+const galleryNext = document.getElementById("galleryNext");
+const galleryPrev = document.getElementById("galleryPrev");
+
+function moveGallery(direction) {
+  const firstCard = portfolioTrack.querySelector(".portfolio-item");
+
+  if (!firstCard) return;
+
+  const cardWidth = firstCard.getBoundingClientRect().width;
+  const trackStyle = getComputedStyle(portfolioTrack);
+  const gap = parseFloat(trackStyle.columnGap) || 0;
+
+  portfolioTrack.scrollBy({
+    left: direction * (cardWidth + gap),
+    behavior: "smooth"
+  });
+}
+
+galleryNext.addEventListener("click", () => moveGallery(1));
+galleryPrev.addEventListener("click", () => moveGallery(-1));
